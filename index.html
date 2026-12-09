@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<section class="about" id="about" aria-labelledby="about-heading" tabindex="-1">
+  <h2 class="section-heading" id="about-heading" lang="en">About</h2>
+  <p class="intro">안녕하세요, <strong>{{ site.handle }}</strong>입니다.</p>
+  <p class="intro-detail">2026년 12월 9일, GitHub Pages에 남긴 첫 인사로 블로그를 열었습니다. 이곳에 글과 작업 기록을 모읍니다.</p>
+</section>
+<section class="publications" id="publications" aria-labelledby="publications-heading" tabindex="-1">
+  <div class="section-top">
+    <h2 class="section-heading" id="publications-heading" lang="en">Publications</h2>
+    <span class="entry-count">글 {{ site.posts | size }}편</span>
+  </div>
+  {% assign featured = site.posts | where: 'featured', true | first %}
+  {% if featured %}
+  <a class="cover-link" href="{{ featured.url | remove_first: '/' }}index.html">
+    {% if featured.cover %}<img class="cover-image" src="{{ featured.cover | escape }}" alt="" width="1536" height="512" fetchpriority="high">{% endif %}
+    <div class="cover-text">
+      <div class="entry-meta"><span>{{ featured.kind | default: '블로그 글' | escape }}</span><span class="meta-dot" aria-hidden="true"></span><time datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: '%Y.%m.%d' }}</time></div>
+      <h3>{{ featured.title | escape }}</h3>
+    </div>
+    <span class="cover-read" aria-hidden="true">{% include icon.html name="book" %}읽기</span>
+  </a>
+  {% endif %}
+  <div class="post-list">
+    {% for post in site.posts %}{% unless post.url == featured.url %}{% include post-row.html post=post %}{% endunless %}{% endfor %}
+  </div>
+</section>
+<section class="experience" id="work-experience" aria-labelledby="work-heading" tabindex="-1">
+  <h2 class="section-heading" id="work-heading" lang="en">Work Experience</h2>
+  {% if site.data.experience.size > 0 %}
+    <ul class="experience-list">
+      {% for item in site.data.experience %}
+      <li><h3>{{ item.role | escape }}</h3><p>{{ item.organization | escape }} · {{ item.period | escape }}</p>{% if item.description %}<p>{{ item.description | escape }}</p>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-experience">아직 등록된 경력이 없습니다.</p>
+  {% endif %}
+</section>

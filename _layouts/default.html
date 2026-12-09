@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- if page.collection == 'posts' %}
+      {%- assign prefix = '../../' -%}
+      {%- assign home = '../../index.html' -%}
+      {%- assign page_title = page.title | append: ' · ' | append: site.title -%}
+    {%- else %}
+      {%- assign prefix = './' -%}
+      {%- assign home = '' -%}
+      {%- assign page_title = site.title | append: ' · ' | append: site.handle -%}
+    {%- endif %}
+    <title>{{ page_title | escape }}</title>
+    <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+    <meta name="theme-color" content="#fbfafc">
+    <link rel="icon" href="{{ prefix }}assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ prefix }}assets/site.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ prefix }}assets/fonts/inter-variable.woff2">
+    <script defer src="{{ prefix }}assets/site.js"></script>
+  </head>
+  <body{% if page.collection == 'posts' %} class="reading-page"{% endif %}>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="masthead">
+      <div class="wrap topbar">
+        <a class="wordmark" href="{{ prefix }}index.html" aria-label="{{ site.title }} 홈">
+          <img src="{{ prefix }}assets/favicon.svg" width="31" height="31" alt="">
+          <span>Sunset Shimmer</span>
+        </a>
+      </div>
+    </header>
+    <div class="wrap sheet">
+      <aside class="profile-rail" aria-label="프로필과 목차">
+        <div class="rail-inner">
+          <div class="identity">
+            <img class="avatar" src="{{ prefix }}assets/images/profile.png" width="88" height="88" alt="">
+            <div>
+              {% if page.collection == 'posts' %}<p class="profile-name" lang="en">{{ site.title }}</p>{% else %}<h1 class="profile-name" lang="en">{{ site.title }}</h1>{% endif %}
+              <p class="handle">@{{ site.handle }}</p>
+            </div>
+          </div>
+          <nav class="contents" aria-label="목차">
+            <h2 class="rail-label">목차</h2>
+            <ul>
+              <li><a data-section="about" href="{{ home }}#about"{% unless page.collection == 'posts' %} aria-current="location"{% endunless %}>{% include icon.html name="about" %}<span lang="en">About</span></a></li>
+              <li><a data-section="publications" href="{{ home }}#publications"{% if page.collection == 'posts' %} aria-current="location"{% endif %}>{% include icon.html name="book" %}<span lang="en">Publications</span></a></li>
+              <li><a data-section="work-experience" href="{{ home }}#work-experience">{% include icon.html name="work" %}<span lang="en">Work Experience</span></a></li>
+            </ul>
+          </nav>
+          <div class="profile-links">
+            <h2 class="rail-label">링크</h2>
+            <ul>
+              <li><a href="https://github.com/{{ site.handle }}">{% include icon.html name="github" %}<span>GitHub 프로필</span></a></li>
+              <li><a href="https://github.com/{{ site.handle }}/{{ site.handle }}.github.io">{% include icon.html name="repo" %}<span>블로그 저장소</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">{{ content }}</main>
+    </div>
+    <footer class="wrap colophon">
+      <span>© {{ site.time | date: '%Y' }} {{ site.handle }}</span>
+      <span>레이아웃 원안 <a href="https://www.figma.com/community/file/1325426963172673273/resume-template-for-product-designers-ux-ui" lang="en">Nabhel</a> <span aria-hidden="true">·</span> <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></span>
+    </footer>
+  </body>
+</html>
