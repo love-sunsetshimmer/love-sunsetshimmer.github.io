@@ -1,1 +1,3 @@
-Hello, I'm love-sunsetshimmer.
+Integrated M.S.–Ph.D. Student
+Graduate School of CSE, UNIST.
+My research focuses on parameter merging of deep neural networks.
