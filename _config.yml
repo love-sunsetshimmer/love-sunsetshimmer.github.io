@@ -1,11 +1,10 @@
 title: Sunset Shimmer
 handle: love-sunsetshimmer
-description: love-sunsetshimmer의 글과 작업 기록을 모은 개인 블로그입니다.
+description: love-sunsetshimmer의 논문과 경력을 소개합니다.
 url: "https://love-sunsetshimmer.github.io"
 baseurl: ""
 lang: ko
 timezone: Asia/Seoul
-permalink: /posts/:title/
 markdown: kramdown
 exclude:
   - dist
@@ -14,9 +13,3 @@ exclude:
   - README.md
   - vendor
   - .openai
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: post
