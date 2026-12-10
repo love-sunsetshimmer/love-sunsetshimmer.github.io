@@ -1,37 +1,144 @@
----
-layout: default
----
-<section class="about" id="about" aria-labelledby="about-heading" tabindex="-1">
-  <h2 class="section-heading" id="about-heading" lang="en">Sunset</h2>
-  <p class="intro">Integrated M.S.–Ph.D. Student, Graduate School of CSE, UNIST</p>
-  <p class="intro">My research focuses on parameter merging of deep neural networks.</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sunset Shimmer · love-sunsetshimmer</title>
+    <meta name="description" content="Publications and profile of love-sunsetshimmer.">
+    <meta name="theme-color" content="#fbfafc">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/site.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/inter-variable.woff2">
+    <script defer src="./assets/site.js"></script>
+    <script defer src="./assets/bibtex/citation-bibtex.js"></script>
+    <script defer src="./assets/publications.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      <span class="localized" lang="en">Skip to content</span>
+      <span class="localized" lang="ko">본문 바로가기</span>
+    </a>
+    <header class="masthead">
+      <div class="wrap topbar">
+        <a class="wordmark" href="./index.html">
+          <img src="./assets/favicon.svg" width="31" height="31" alt="">
+          <span>Sunset Shimmer</span>
+        </a>
+        <label class="language-picker" hidden>
+          <span class="visually-hidden">
+            <span class="localized" lang="en">Language</span>
+            <span class="localized" lang="ko">언어</span>
+          </span>
+          <select id="site-language">
+            <option value="en" lang="en" selected>English</option>
+            <option value="ko" lang="ko">한국어</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <div class="wrap sheet">
+      <aside class="profile-rail" aria-labelledby="profile-name">
+        <div class="rail-inner">
+          <div class="identity">
+            <img class="avatar" src="./assets/images/profile.png" width="88" height="88" alt="">
+            <div>
+              <h1 class="profile-name" id="profile-name" lang="en">Sunset Shimmer</h1>
+              <p class="handle">@love-sunsetshimmer</p>
+            </div>
+          </div>
+          <nav class="contents" aria-labelledby="contents-heading">
+            <h2 class="rail-label" id="contents-heading">
+              <span class="localized" lang="en">Contents</span>
+              <span class="localized" lang="ko">목차</span>
+            </h2>
+            <ul>
+              <li>
+                <a data-section="about" href="#about" aria-current="location">
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20v-1.4c0-3 2.8-5.2 6.5-5.2s6.5 2.2 6.5 5.2V20z"/></svg>
+
+                  <span class="localized" lang="en">About</span>
+                  <span class="localized" lang="ko">소개</span>
+                </a>
+              </li>
+              <li>
+                <a data-section="publications" href="#publications">
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.5-1.8-5.5-2.3-9-1.4v14c3.5-.9 6.5-.4 9 1.4 2.5-1.8 5.5-2.3 9-1.4v-14C17.5 3.7 14.5 4.2 12 6Zm0 0v14"/></svg>
+
+                  <span class="localized" lang="en">Publications</span>
+                  <span class="localized" lang="ko">논문</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div class="profile-links">
+            <h2 class="rail-label">
+              <span class="localized" lang="en">Links</span>
+              <span class="localized" lang="ko">링크</span>
+            </h2>
+            <ul>
+              <li><a href="https://scholar.google.com/"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9 12 4l9.5 5-9.5 5-9.5-5Zm4 2.1v4.4c0 1.5 2.5 2.5 5.5 2.5s5.5-1 5.5-2.5v-4.4M21.5 9v6"/></svg>
+<span lang="en">Google Scholar</span></a></li>
+              <li>
+                <a href="https://github.com/love-sunsetshimmer">
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.7 20.2c-3.4 1-3.4-1.9-4.8-2.3m9.6 4v-3.3c0-.9-.3-1.6-.8-2 2.8-.3 5.7-1.4 5.7-6.3 0-1.3-.5-2.4-1.2-3.2.1-.4.5-1.6-.2-3.1 0 0-1-.3-3.3 1.2a11 11 0 0 0-6 0C5.4 3.7 4.4 4 4.4 4c-.7 1.5-.3 2.7-.2 3.1-.8.8-1.2 1.9-1.2 3.2 0 4.9 2.8 6 5.6 6.3-.4.3-.7.9-.7 1.7v3.6" transform="translate(1.2 -1)"/></svg>
+
+                  <span class="localized" lang="en">GitHub Profile</span>
+                  <span class="localized" lang="ko">GitHub 프로필</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1"><section class="about" id="about" aria-labelledby="about-heading" tabindex="-1">
+  <h2 class="section-heading" id="about-heading">
+    <span class="localized" lang="en">About</span>
+    <span class="localized" lang="ko">소개</span>
+  </h2>
+  
+  
+  <p class="intro localized" lang="en" data-about-source="./about.en.txt">Hello, I&#39;m love-sunsetshimmer.</p>
+  <p class="intro localized" lang="ko" data-about-source="./about.ko.txt">안녕하세요, love-sunsetshimmer입니다.</p>
 </section>
 <section class="publications" id="publications" aria-labelledby="publications-heading" tabindex="-1">
-  <h2 class="section-heading" id="publications-heading" lang="en">Publications</h2>
-  <p class="empty-message" id="publication-status" role="status" hidden></p>
-  <noscript><p class="empty-message">논문 목록을 보려면 JavaScript를 켜 주세요.</p></noscript>
+  <h2 class="section-heading" id="publications-heading">
+    <span class="localized" lang="en">Publications</span>
+    <span class="localized" lang="ko">논문</span>
+  </h2>
+  <p class="empty-message" id="publication-status" role="status" hidden>
+    <span class="localized" lang="en"></span>
+    <span class="localized" lang="ko"></span>
+  </p>
+  <noscript>
+    <p class="empty-message">
+      <span class="localized" lang="en">Enable JavaScript to view publications.</span>
+      <span class="localized" lang="ko">논문 목록을 보려면 JavaScript를 켜 주세요.</span>
+    </p>
+  </noscript>
   <ul class="paper-list" id="paper-list" hidden></ul>
   <template id="paper-entry">
     <li>
       <h3 class="paper-title"></h3>
       <dl class="paper-details">
-        <dt>저자</dt>
+        <dt><span class="localized" lang="en">Authors</span><span class="localized" lang="ko">저자</span></dt>
         <dd class="paper-authors"></dd>
-        <dt>학회·저널</dt>
+        <dt><span class="localized" lang="en">Venue</span><span class="localized" lang="ko">학회·저널</span></dt>
         <dd class="paper-venue"></dd>
       </dl>
     </li>
   </template>
-<!-- </section> -->
-<!-- <section class="experience" id="work-experience" aria-labelledby="work-heading" tabindex="-1">
-  <h2 class="section-heading" id="work-heading" lang="en">Patent</h2>
-  {% if site.data.experience.size > 0 %}
-    <ul class="experience-list">
-      {% for item in site.data.experience %}
-      <li><h3>{{ item.role | escape }}</h3><p>{{ item.organization | escape }} · {{ item.period | escape }}</p>{% if item.description %}<p>{{ item.description | escape }}</p>{% endif %}</li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty-message"></p>
-  {% endif %} -->
-<!-- </section> -->
+</section>
+</main>
+    </div>
+    <footer class="wrap colophon">
+      <span>© 2026 love-sunsetshimmer</span>
+      <span>
+        <span class="localized" lang="en">Layout by</span>
+        <span class="localized" lang="ko">레이아웃 원안</span>
+        <a href="https://www.figma.com/community/file/1325426963172673273/resume-template-for-product-designers-ux-ui" lang="en">Nabhel</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a>
+      </span>
+    </footer>
+  </body>
+</html>

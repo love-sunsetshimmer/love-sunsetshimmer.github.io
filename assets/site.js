@@ -1,3 +1,39 @@
+const languageSelect = document.getElementById("site-language");
+const languageKey = "sunset-shimmer.language";
+
+try {
+  const savedLanguage = localStorage.getItem(languageKey);
+  if (savedLanguage === "en" || savedLanguage === "ko") {
+    languageSelect.value = savedLanguage;
+  }
+} catch {
+  // The default language is available when storage is restricted.
+}
+
+document.documentElement.lang = languageSelect.value;
+languageSelect.closest(".language-picker").hidden = false;
+languageSelect.addEventListener("change", () => {
+  document.documentElement.lang = languageSelect.value;
+  try {
+    localStorage.setItem(languageKey, languageSelect.value);
+  } catch {
+    // The selected language still applies to this page.
+  }
+});
+
+async function loadAboutText(introduction) {
+  try {
+    const response = await fetch(introduction.dataset.aboutSource, { cache: "no-cache" });
+    if (response.ok) introduction.textContent = (await response.text()).trim();
+  } catch {
+    // Keep the text included in the built page when the file is unavailable.
+  }
+}
+
+if (location.protocol !== "file:") {
+  document.querySelectorAll("[data-about-source]").forEach(loadAboutText);
+}
+
 const sectionLinks = [...document.querySelectorAll(".contents [data-section]")];
 const sections = sectionLinks.map(link => document.getElementById(link.dataset.section)).filter(Boolean);
 
