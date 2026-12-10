@@ -1,1 +1,3 @@
-안녕하세요, love-sunsetshimmer입니다.
+Integrated M.S.–Ph.D. Student
+Graduate School of CSE, UNIST.
+My research focuses on parameter merging of deep neural networks.
