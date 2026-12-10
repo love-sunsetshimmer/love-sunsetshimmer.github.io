@@ -70,7 +70,8 @@ img { max-width: 100%; }
 .profile-rail { min-width: 0; border-right: 1px solid var(--line); padding-right: clamp(1.4rem, 2.75vw, 2.5rem); }
 .rail-inner { position: sticky; top: 1.75rem; }
 .avatar {
-  display: block; width: 5.5rem; height: 5.5rem; border-radius: 50%;
+  display: block; flex: none; width: 9rem; height: auto; aspect-ratio: 2 / 3;
+  border-radius: .75rem; object-fit: contain;
   border: 1px solid #e2dfeb; background: #eeedf2;
 }
 .profile-name { margin: 1.05rem 0 .12rem; font-size: clamp(1.4rem, 2.1vw, 1.75rem); font-weight: 645; line-height: 1.25; letter-spacing: -.058em; }
@@ -128,7 +129,7 @@ section { scroll-margin-top: .5rem; }
   .profile-rail { padding: 0; border: 0; }
   .rail-inner { position: static; display: flex; flex-direction: column; }
   .identity { display: flex; align-items: center; gap: .95rem; }
-  .avatar { width: 3.65rem; height: 3.65rem; }
+  .avatar { width: 5.25rem; border-radius: .55rem; }
   .profile-name { margin: 0; font-size: 1.45rem; }
   .handle { font-size: .875rem; }
   .profile-links { order: 1; margin: .85rem 0 0; padding: 0; border: 0; }
@@ -156,7 +157,7 @@ section { scroll-margin-top: .5rem; }
   .profile-rail { border-right: 1px solid #ccc; padding-right: 4mm; }
   .rail-inner, .identity { display: block; position: static; }
   .profile-name { font-size: 15pt; margin-top: 3mm; }
-  .avatar { width: 15mm; height: 15mm; }
+  .avatar { width: 20mm; }
   .profile-links { margin-top: 4mm; }
   .profile-links ul { display: grid; gap: 1mm; }
   .profile-links .icon { background: none; }

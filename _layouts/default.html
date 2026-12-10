@@ -14,37 +14,74 @@
     <script defer src="./assets/publications.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">본문 바로가기</a>
+    <a class="skip-link" href="#main">
+      <span class="localized" lang="en">Skip to content</span>
+      <span class="localized" lang="ko">본문 바로가기</span>
+    </a>
     <header class="masthead">
       <div class="wrap topbar">
-        <a class="wordmark" href="./index.html" aria-label="{{ site.title }} 홈">
+        <a class="wordmark" href="./index.html">
           <img src="./assets/favicon.svg" width="31" height="31" alt="">
           <span>Sunset Shimmer</span>
         </a>
+        <label class="language-picker" hidden>
+          <span class="visually-hidden">
+            <span class="localized" lang="en">Language</span>
+            <span class="localized" lang="ko">언어</span>
+          </span>
+          <select id="site-language">
+            <option value="en" lang="en" selected>English</option>
+            <option value="ko" lang="ko">한국어</option>
+          </select>
+        </label>
       </div>
     </header>
     <div class="wrap sheet">
-      <aside class="profile-rail" aria-label="프로필과 목차">
+      <aside class="profile-rail" aria-labelledby="profile-name">
         <div class="rail-inner">
           <div class="identity">
-            <img class="avatar" src="./assets/images/profile.png" width="88" height="88" alt="">
+            <img class="avatar" src="./assets/images/profile.png" width="144" height="216" alt="">
             <div>
-              <h1 class="profile-name" lang="en">{{ site.title }}</h1>
+              <h1 class="profile-name" id="profile-name" lang="en">{{ site.title }}</h1>
               <p class="handle">@{{ site.handle }}</p>
             </div>
           </div>
-          <nav class="contents" aria-label="목차">
-            <h2 class="rail-label">목차</h2>
+          <nav class="contents" aria-labelledby="contents-heading">
+            <h2 class="rail-label" id="contents-heading">
+              <span class="localized" lang="en">Contents</span>
+              <span class="localized" lang="ko">목차</span>
+            </h2>
             <ul>
-              <li><a data-section="about" href="#about" aria-current="location">{% include icon.html name="about" %}<span lang="en">About</span></a></li>
-              <li><a data-section="publications" href="#publications">{% include icon.html name="book" %}<span lang="en">Publications</span></a></li>
-              <li><a data-section="work-experience" href="#work-experience">{% include icon.html name="work" %}<span lang="en">Work Experience</span></a></li>
+              <li>
+                <a data-section="about" href="#about" aria-current="location">
+                  {% include icon.html name="about" %}
+                  <span class="localized" lang="en">About</span>
+                  <span class="localized" lang="ko">소개</span>
+                </a>
+              </li>
+              <li>
+                <a data-section="publications" href="#publications">
+                  {% include icon.html name="book" %}
+                  <span class="localized" lang="en">Publications</span>
+                  <span class="localized" lang="ko">논문</span>
+                </a>
+              </li>
             </ul>
           </nav>
           <div class="profile-links">
-            <h2 class="rail-label">링크</h2>
+            <h2 class="rail-label">
+              <span class="localized" lang="en">Links</span>
+              <span class="localized" lang="ko">링크</span>
+            </h2>
             <ul>
-              <li><a href="https://github.com/{{ site.handle }}">{% include icon.html name="github" %}<span>GitHub 프로필</span></a></li>
+              <li><a href="{{ site.scholar_url | escape }}">{% include icon.html name="scholar" %}<span lang="en">Google Scholar</span></a></li>
+              <li>
+                <a href="https://github.com/{{ site.handle }}">
+                  {% include icon.html name="github" %}
+                  <span class="localized" lang="en">GitHub Profile</span>
+                  <span class="localized" lang="ko">GitHub 프로필</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -53,7 +90,13 @@
     </div>
     <footer class="wrap colophon">
       <span>© {{ site.time | date: '%Y' }} {{ site.handle }}</span>
-      <span>레이아웃 원안 <a href="https://www.figma.com/community/file/1325426963172673273/resume-template-for-product-designers-ux-ui" lang="en">Nabhel</a> <span aria-hidden="true">·</span> <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></span>
+      <span>
+        <span class="localized" lang="en">Layout by</span>
+        <span class="localized" lang="ko">레이아웃 원안</span>
+        <a href="https://www.figma.com/community/file/1325426963172673273/resume-template-for-product-designers-ux-ui" lang="en">Nabhel</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a>
+      </span>
     </footer>
   </body>
 </html>

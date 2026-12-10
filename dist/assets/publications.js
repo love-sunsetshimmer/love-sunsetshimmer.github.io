@@ -2,10 +2,32 @@
   const list = document.querySelector("#paper-list");
   const status = document.querySelector("#publication-status");
   const template = document.querySelector("#paper-entry");
+  const statusLabels = status.querySelectorAll("[lang]");
+  const messages = {
+    local: {
+      en: "Publications are available on GitHub Pages or a local server.",
+      ko: "논문 목록은 GitHub Pages 또는 로컬 서버에서 확인할 수 있습니다.",
+    },
+    loading: {
+      en: "Loading publications…",
+      ko: "논문 목록을 불러오는 중입니다.",
+    },
+    empty: {
+      en: "No publications yet.",
+      ko: "아직 등록된 논문이 없습니다.",
+    },
+    error: {
+      en: "Could not load publications.",
+      ko: "논문 목록을 불러오지 못했습니다.",
+    },
+  };
 
-  function showStatus(message) {
-    status.textContent = message;
-    status.hidden = !message;
+  function showStatus(kind) {
+    status.hidden = !kind;
+    if (!kind) return;
+    for (const label of statusLabels) {
+      label.textContent = messages[kind][label.lang];
+    }
   }
 
   function formatAuthor(author) {
@@ -62,11 +84,11 @@
 
   async function loadPublications() {
     if (location.protocol === "file:") {
-      showStatus("논문 목록은 GitHub Pages 또는 로컬 서버에서 확인할 수 있습니다.");
+      showStatus("local");
       return;
     }
 
-    showStatus("논문 목록을 불러오는 중입니다.");
+    showStatus("loading");
 
     try {
       const response = await fetch("./publications.bib", { cache: "no-cache" });
@@ -79,10 +101,10 @@
 
       list.replaceChildren(...rows);
       list.hidden = rows.length === 0;
-      showStatus(rows.length ? "" : "아직 등록된 논문이 없습니다.");
+      showStatus(rows.length ? null : "empty");
     } catch (error) {
       console.error("Could not load the publications bibliography", error);
-      showStatus("논문 목록을 불러오지 못했습니다.");
+      showStatus("error");
     }
   }
 
