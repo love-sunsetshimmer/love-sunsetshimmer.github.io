@@ -19,6 +19,7 @@
         width: 9rem;
         height: auto;
         aspect-ratio: 2 / 3;
+        margin-inline: auto;
         border-radius: .75rem;
         object-fit: contain;
         border: 1px solid #e2dfeb;
@@ -26,6 +27,11 @@
       }
 
       @media (max-width: 43rem) {
+        .identity {
+          flex-direction: column;
+          text-align: center;
+        }
+
         .avatar {
           width: 5.25rem;
           border-radius: .55rem;
