@@ -12,6 +12,32 @@
     <script defer src="./assets/site.js"></script>
     <script defer src="./assets/bibtex/citation-bibtex.js"></script>
     <script defer src="./assets/publications.js"></script>
+    <style>
+      .avatar {
+        display: block;
+        flex: none;
+        width: 9rem;
+        height: auto;
+        aspect-ratio: 2 / 3;
+        border-radius: .75rem;
+        object-fit: contain;
+        border: 1px solid #e2dfeb;
+        background: #eeedf2;
+      }
+
+      @media (max-width: 43rem) {
+        .avatar {
+          width: 5.25rem;
+          border-radius: .55rem;
+        }
+      }
+
+      @media print {
+        .avatar {
+          width: 20mm;
+        }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -40,7 +66,7 @@
       <aside class="profile-rail" aria-labelledby="profile-name">
         <div class="rail-inner">
           <div class="identity">
-            <img class="avatar" src="./assets/images/profile.png" width="88" height="88" alt="">
+            <img class="avatar" src="./assets/images/profile.png" width="144" height="216" alt="">
             <div>
               <h1 class="profile-name" id="profile-name" lang="en">Zuchi Bazarvaani</h1>
               <p class="handle">@love-sunsetshimmer</p>
